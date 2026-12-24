@@ -43,7 +43,7 @@ export function WifiCardTool() {
     [ssid, password, encryption, hidden]
   );
 
-  const hasSsid = ssid.trim().length > 0;
+  const hasSsid = ssid.length > 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -149,7 +149,7 @@ export function WifiCardTool() {
 
     ctx.fillStyle = "#0F172A";
     ctx.font = "700 32px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(ssid.trim(), 92, boxY + 96, width - 184);
+    ctx.fillText(ssid, 92, boxY + 96, width - 184);
 
     if (encryption !== "nopass" && printPasswordOnCard) {
       ctx.fillStyle = "#64748B";
@@ -339,7 +339,7 @@ export function WifiCardTool() {
               {hasSsid && svgMarkup ? (
                 <div
                   role="img"
-                  aria-label={`Wi-Fi QR code for network ${ssid.trim()}`}
+                  aria-label={`Wi-Fi QR code for network ${ssid}`}
                   style={{ inlineSize: "100%", blockSize: "100%" }}
                   dangerouslySetInnerHTML={{ __html: svgMarkup }}
                 />
@@ -351,7 +351,7 @@ export function WifiCardTool() {
             <div className="wifi-creds">
               <div className="cred-box">
                 <div className="cred-label">Network</div>
-                <div className="cred-value">{ssid.trim() || "—"}</div>
+                <div className="cred-value">{ssid || "—"}</div>
               </div>
               <div className="cred-box">
                 <div className="cred-label">Password</div>

@@ -15,7 +15,7 @@ export function escapeWifiValue(value: string): string {
 }
 
 export function buildWifiPayload(config: WifiConfig): string {
-  const ssid = escapeWifiValue(config.ssid.trim());
+  const ssid = escapeWifiValue(config.ssid);
   const enc = config.encryption;
   const pass = enc === "nopass" ? "" : escapeWifiValue(config.password);
   const hiddenPart = config.hidden ? "H:true;" : "";
